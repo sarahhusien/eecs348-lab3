@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Lab 03</title>
+        <style>
+            /* Floral palette */
+            :root{
+            --bg: #fffafc;        /* floral cream */
+            --rose: #e2a9c0;      /* rose pink */
+            --lav: #c084fc;       /* lavender */
+            --leaf: #86efac;      /* fresh green (hover glow) */
+            --ink: #2d2d2d;       /* dark text */
+            --muted: #555;        /* soft text */
+            --card-border: #f3d9e0;
+            }
+
+            /* Page base */
+            body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            }
+
+            /* Turn your H1 into a hero header */
+            body > h1 {
+            margin: 0;
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            font-size: 2.4rem;
+            background: linear-gradient(135deg, var(--rose), var(--lav));
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            }
+
+            /* Subtitle paragraph right under the hero */
+            body > p {
+            text-align: center;
+            margin: 1rem auto 0;
+            color: var(--muted);
+            max-width: 60ch;
+            }
+
+            /* Make your UL act like a responsive grid */
+            ul {
+            list-style: none;
+            padding: 2rem;
+            margin: 1.2rem auto 2.4rem;
+            max-width: 980px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            }
+
+            /* Remove default LI spacing quirks */
+            ul > li {
+            margin: 0;
+            padding: 0;
+            }
+
+            /* Make each link look like a card */
+            ul > li > a {
+            display: block;
+            text-decoration: none;
+            background: white;
+            padding: 1.25rem 1.5rem;
+            border-radius: 20px;
+            border: 2px solid var(--card-border);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, color .25s ease;
+            color: var(--lav);          /* lavender title */
+            font-weight: 600;
+            }
+
+            /* Small description feel if you ever add text inside the link */
+            ul > li > a span {
+            display:block;
+            margin-top: .4rem;
+            color: var(--muted);
+            font-weight: 400;
+            }
+
+            /* Floral hover: lift + rosy glow */
+            ul > li > a:hover {
+            transform: translateY(-6px);
+            border-color: var(--rose);
+            box-shadow: 0 8px 20px rgba(226,169,192,0.28);
+            color: var(--rose);
+            }
+
+            /* Focus ring for keyboard users */
+            ul > li > a:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--lav), 0 0 0 6px rgba(192,132,252,0.3);
+            }
+
+            /* Gentle footer (if you add one later) */
+            footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+            background: #fdf1f7;
+            border-top: 1px solid var(--card-border);
+            }
+            
+        </style>
+    </head>
+    <body>
+        <h1>EECS 348- Lab 03</h1>
+        <p> this page allows you to click any index and see their purpose</p>
+        <ul>
+            <li><a href="practice1.html">Practice 1</a></li>
+            <li><a href="practice2.html"> Practice 2</a></li>
+            <li><a href="practice3.html">Practice 3</a></li>
+            <li><a href="practice4.php"> Practice 4</a></li>
+        </ul>
+    </body>
+</html>

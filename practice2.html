@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Change Color and Width</title>
+  <style>
+    #target {
+      width: 300px;
+      border: 2px solid #141010;
+      padding: 12px;
+      color: black;
+      font-family: Arial, sans-serif;
+      margin-top: 12px;
+    }
+    .row { margin-bottom: 10px; }
+    label { display: inline-block; width: 120px; }
+  </style>
+</head>
+<body>
+
+  <h1>Modify CSS: Color & Width</h1>
+
+  <div class="row">
+    <label for="pickColor">Text Color:</label>
+    <input type="color" id="pickColor" value="#000000">
+  </div>
+
+  <div class="row">
+    <label for="pickBorder">Border Thickness (px):</label>
+    <input type="range" id="pickBorder" min="0" max="20" value="2">
+    <span id="borderValue">2</span> px
+  </div>
+
+  <div class="row">
+    <label for="pickBg">Background Color: </label>
+     <input type="color" id="pickBg" value="#ffffff"> 
+  </div>
+
+  <div id="target">
+    This is the text whose <b>color</b> and <b>width</b> you can change.
+  </div>
+
+  <script>
+    const target = document.getElementById("target");
+    const pickColor = document.getElementById("pickColor");
+    const pickWidth = document.getElementById("pickWidth");
+    const widthValue = document.getElementById("widthValue");
+
+    pickColor.addEventListener("input", function () {
+      target.style.color = pickColor.value;
+    });
+
+     pickBg.addEventListener("input", function () {
+      target.style.backgroundColor = pickBg.value; // Also a hex color like "#ffeecc"
+    });
+
+    pickBorder.addEventListener("input", function () {
+        target.style.borderWidth = pickBorder.value + "px"; // e.g., "6px"
+        borderValue.textContent = pickBorder.value;
+        });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+
+
+/* this whole file was made with the help of chaptgpt */
+
+:root {
+  --bg: #fffafc;          /* floral cream */
+  --rose: #e2a9c0;        /* rose pink */
+  --lav: #6b27af;         /* lavender */
+  --leaf: #3aa76d;        /* green accent */
+  --text: #2d2d2d;
+  --muted: #0c3612;
+  --card: rgba(255,255,255,0.8);
+  --card-border: rgba(226,169,192,0.4);
+}
+
+/* Page base */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, var(--rose) 0%, var(--lav) 100%);
+  min-height: 100vh;
+  padding: 2rem;
+  color: var(--text);
+}
+
+/* Centered card
+   NOTE: This targets a <form> OR a top-level <div>. If your HTML
+   doesn't have either, wrap your inputs in a <div> OR change this
+   selector to just `body` to apply the card look to the whole page.
+*/
+form,
+body > div {
+  background: var(--card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid var(--card-border);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;            /* center horizontally */
+}
+
+/* Heading */
+h1 {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: var(--lav);
+}
+
+/* Description text */
+p {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+/* Labels & inputs */
+label {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  padding: 0.6rem;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  margin-top: 0.4rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px rgba(226,169,192,0.25);
+}
+
+/* Checkbox inline spacing */
+input[type="checkbox"] {
+  margin-right: 0.4rem;
+}
+
+/* Button */
+button {
+  display: block;
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 12px;
+  background: var(--lav);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: var(--rose);
+  transform: translateY(-2px);
+}
+
+/* Optional: tighten layout on very small screens */
+@media (max-width: 420px) {
+  body { padding: 1rem; }
+  form, body > div { padding: 1.25rem; }
+}

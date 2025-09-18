@@ -1,0 +1,206 @@
+ /* ========== Hibiscus Full-Background Collage — CSS Only (no HTML changes) ========== */
+        :root{
+        --ink: #2f2a25;
+        --muted: #5b4f43;
+        --rose: #e2a9c0;            /* hibiscus tint */
+        --lav: #c084fc;             /* lavender tint */
+        --leaf: #3aa76d;            /* vine/leaf */
+        --glass: rgba(255,255,255,.55);
+        --glass-border: rgba(255,255,255,.65);
+        }
+
+        html, body { height: 100%; }
+
+        /* Base page text + stacking context */
+        body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #fffafc; /* subtle paper tint under the collage */
+        }
+
+        /* Make THREE full-height background columns with your images:
+        left = "Fond d’écran hibiscus_.jpeg"
+        middle = "_.jpeg"
+        right = "__.jpeg"
+        We use html::before (middle) + body::before (left) + body::after (right).
+        All are fixed so they stay put while content scrolls. */
+        html::before,
+        body::before,
+        body::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        height: 100vh;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        z-index: -1;
+        pointer-events: none;
+        filter: saturate(1.05);
+        }
+
+        /* Left column */
+        body::before{
+        left: 0;
+        width: 33.333%;
+        background-image: url("hibiscus-left.jpeg");
+        }
+
+        /* Middle column */
+        html::before{
+        left: 33.333%;
+        width: 33.334%;
+        background-image: url("hibiscus-mid.jpeg");
+        }
+
+        /* Right column */
+        body::after{
+        left: 66.667%;
+        width: 33.333%;
+        background-image: url("hibiscus-right.jpeg");
+        }
+
+        /* Optional: gentle tint overlay to keep text readable */
+        html::after{
+        content:"";
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(
+            to bottom,
+            rgba(255,255,255,0.18),
+            rgba(255,255,255,0.10) 30%,
+            rgba(255,255,255,0.18)
+        );
+        z-index: -1;
+        pointer-events: none;
+        }
+
+        /* ---------- Glassy Title Card (your <h1 class="bottom-text">) ---------- */
+        .bottom-text{
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 18vh;
+        width: min(960px, 90vw);
+        text-align: center;
+
+        background: var(--glass);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: clamp(12px, 2.5vw, 22px) clamp(14px, 3vw, 28px);
+        box-shadow: 0 10px 24px rgba(0,0,0,.12);
+
+        color: #2b1e1a;
+        text-shadow: 0 1px 0 rgba(255,255,255,.5);
+
+        /* keep from overlapping edges on very small screens */
+        box-sizing: border-box;
+        }
+
+        /* Hibiscus + leaf decorations around the heading */
+        .bottom-text::before,
+        .bottom-text::after{
+        content:"🌸🍃";
+        position:absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: clamp(16px, 2.5vw, 22px);
+        opacity: .95;
+        }
+        .bottom-text::before{ left: -2.6rem; }
+        .bottom-text::after{ right: -2.6rem; }
+
+        /* ---------- Glassy Paragraph Card (your <p class="bottom-text2">) ---------- */
+        .bottom-text2{
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: calc(18vh + clamp(90px, 10vw, 120px) + 14px);
+        width: min(900px, 90vw);
+        text-align: left;
+
+        background: var(--glass);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
+        padding: clamp(12px, 2vw, 18px) clamp(14px, 2.2vw, 22px);
+        box-shadow: 0 8px 18px rgba(0,0,0,.10);
+        color: var(--muted);
+        line-height: 1.55;
+        box-sizing: border-box;
+        }
+
+        /* ---------- Prettier, responsive video + vine on hover ---------- */
+        .video{
+        position: absolute;
+        right: clamp(12px, 6vw, 60px);
+        bottom: clamp(12px, 6vw, 60px);
+        width: min(560px, 42vw);
+        aspect-ratio: 16 / 9;
+        height: auto;
+
+        background: white;
+        border: 2px solid rgba(255,255,255,.7);
+        border-radius: 18px;
+        box-shadow:
+            0 10px 24px rgba(0,0,0,.15),
+            0 0 0 6px rgba(226, 169, 192, .20); /* rosy glow */
+        overflow: hidden;
+        }
+
+        .video:hover{
+        box-shadow:
+            0 14px 32px rgba(0,0,0,.18),
+            0 0 0 8px rgba(58,167,109,.18);
+        }
+
+        /* Vine grows up the left edge on hover */
+        .video::after{
+        content:"";
+        position:absolute;
+        left:-8px;
+        bottom:12px;
+        width: 4px;
+        height: 0%;
+        background: linear-gradient(#6bd19b, #3aa76d);
+        border-radius: 6px;
+        transition: height .8s ease;
+        }
+        .video:hover::after{ height: 80%; }
+
+        /* Leaf slides in with the vine */
+        .video::before{
+        content:"🍃";
+        position:absolute;
+        left: -2px;
+        bottom: 14px;
+        opacity: 0;
+        transition: transform .8s ease, opacity .8s ease;
+        }
+        .video:hover::before{
+        opacity: 1;
+        transform: translate(4px, -40px) rotate(-8deg);
+        }
+
+        /* ---------- Mobile tweaks ---------- */
+        @media (max-width: 720px){
+        .bottom-text{ top: 10vh; }
+        .bottom-text2{
+            top: calc(10vh + clamp(90px, 14vw, 130px) + 10px);
+        }
+        .video{
+            left: 50%;
+            right: auto;
+            transform: translateX(-50%);
+            bottom: clamp(12px, 6vw, 60px);
+            width: min(92vw, 560px);
+        }
+
+        /* tighten side emojis on small screens */
+        .bottom-text::before{ left: -1.6rem; }
+        .bottom-text::after{ right: -1.6rem; }
+        }
